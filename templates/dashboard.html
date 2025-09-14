@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Dashboard</h1>
+  <div class="cards">
+    <div class="card">
+      <div class="muted">Anomalien (heute)</div>
+      <div class="stat-value">{{ anomalies_today }}</div>
+      <div class="muted">Automatische Erkennung via robusten Z-Scores</div>
+    </div>
+    <div class="card">
+      <div class="muted">Offene Projektzuordnungen</div>
+      <div class="stat-value">{{ open_assignments }}</div>
+      <div class="muted">Greedy-Optimierer (MVP)</div>
+    </div>
+  </div>
+
+  <div class="spacer-16"></div>
+  <div class="card">
+    <div class="row-between">
+      <div class="card-title">Vorschau: Zuordnungsempfehlungen</div>
+      <a class="btn" href="/resources">Zur Ressourcenplanung →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Projekt</th>
+            <th>Ressource</th>
+            <th>Sen.</th>
+            <th>Tagessatz</th>
+            <th>Score-Kosten</th>
+            <th>Budget</th>
+            <th>Hinweis</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in assignment_sample %}
+          <tr>
+            <td>{{ a.project }}</td>
+            <td>{{ a.person }}</td>
+            <td class="muted">{{ a.seniority }}</td>
+            <td>{{ '%.0f'|format(a.daily_cost) }}</td>
+            <td>{{ '%.0f'|format(a.score_cost) }}</td>
+            <td>{{ '%.0f'|format(a.budget) }}</td>
+            <td>{% if a.note %}<span class="badge warn">{{ a.note }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

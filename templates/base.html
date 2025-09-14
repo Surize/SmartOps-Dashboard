@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">SmartOps Dashboard</div>
+        <div class="section">Python</div>
+        <nav class="nav">
+          <a href="/">Dashboard</a>
+          <a href="/invoices">Rechnungsprüfung</a>
+          <a href="/resources">Ressourcenplanung</a>
+        </nav>
+        <div class="section">C++</div>
+        <nav class="nav">
+          <a href="#" title="Optional Lib">(Works Progress)</a>
+        </nav>
+        <div class="section">Ruby</div>
+        <nav class="nav">
+          <a href="#" title="Optional Lib">(Works Progress)</a>
+        </nav>
+        <div class="section">Projekte</div>
+        <nav class="nav">
+          <a href="/settings">Einstellungen</a>
+        </nav>
+      </aside>
+      <main class="content">
+        {% block content %}{% endblock %}
+        <footer>© {{ ("%Y"|strftime) if false else "2025" }} SmartOps MVP</footer>
+      </main>
+    </div>
+  </body>
+  </html>

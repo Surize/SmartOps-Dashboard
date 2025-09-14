@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Einstellungen</h1>
+  <div class="grid cols-2">
+    <div class="card">
+      <div class="card-title">CSV Upload</div>
+      <form method="post" enctype="multipart/form-data" class="grid">
+        <label class="field">Typ
+          <select name="filetype">
+            <option value="invoices">invoices.csv</option>
+            <option value="people">people.csv</option>
+            <option value="projects">projects.csv</option>
+          </select>
+        </label>
+        <input type="file" name="file" />
+        <button class="btn" type="submit">Hochladen</button>
+      </form>
+      <div class="muted mt-8">Aktuell vorhanden:
+        <span class="badge {{ 'ok' if has_invoices else 'warn' }}">invoices: {{ 'ja' if has_invoices else 'nein' }}</span>
+        <span class="badge {{ 'ok' if has_people else 'warn' }}">people: {{ 'ja' if has_people else 'nein' }}</span>
+        <span class="badge {{ 'ok' if has_projects else 'warn' }}">projects: {{ 'ja' if has_projects else 'nein' }}</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Hinweise</div>
+      <ul>
+        <li>Spaltennamen beachten (siehe README).</li>
+        <li>Skills: JSON-Liste oder komma-separiert.</li>
+        <li>Beträge unterstützen Dezimal-Komma.</li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}

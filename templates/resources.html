@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-header">
+    <h1>Ressourcenplanung</h1>
+    <div>
+      <a class="btn" href="/resources/export">Export Zuordnung</a>
+    </div>
+  </div>
+  {% if warnings and warnings|length>0 %}
+  <div class="card warning">
+    <div class="card-title">Hinweise</div>
+    <ul>
+      {% for w in warnings %}
+      <li>{{ w }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <div class="row-between">
+      <div class="card-title">Vorschlag „Wer auf welches Projekt?“</div>
+      <div class="muted">Gesamtkosten (Tagessätze): {{ '%.0f'|format(total_cost) }} €</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Projekt</th>
+            <th>Person</th>
+            <th>Sen.</th>
+            <th>Tagessatz</th>
+            <th>Score-Kosten</th>
+            <th>Budget</th>
+            <th>Hinweis</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in assignments %}
+          <tr>
+            <td>{{ a.project }}</td>
+            <td>{{ a.person }}</td>
+            <td class="muted">{{ a.seniority }}</td>
+            <td>{{ '%.0f'|format(a.daily_cost) }}</td>
+            <td>{{ '%.0f'|format(a.score_cost) }}</td>
+            <td>{{ '%.0f'|format(a.budget) }}</td>
+            <td>{% if a.note %}<span class="badge warn">{{ a.note }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="spacer-16"></div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <div class="card-title">Projekte</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Skills</th><th>Budget</th></tr>
+          </thead>
+          <tbody>
+            {% for p in projects %}
+            <tr>
+              <td>{{ p.name }}</td>
+              <td class="muted">{{ p.required_skills|join(', ') }}</td>
+              <td>{{ '%.0f'|format(p.max_daily_budget) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Personen</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Sen.</th><th>Skills</th><th>Tagessatz</th><th>Verfüg.</th></tr>
+          </thead>
+          <tbody>
+            {% for p in people %}
+            <tr>
+              <td>{{ p.name }}</td>
+              <td class="muted">{{ p.seniority }}</td>
+              <td class="muted">{{ p.skills|join(', ') }}</td>
+              <td>{{ '%.0f'|format(p.cost_per_day) }}</td>
+              <td>{{ p.availability_pct }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

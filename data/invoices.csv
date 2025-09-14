@@ -1,0 +1,5 @@
+project,person,seniority,daily_cost,score_cost,budget,note
+Rechnungsprüfung,Carla Fischer,junior,550.0,774.0,2000.0,
+Ressourcenplanung,Ben Müller,mid,750.0,780.0,1800.0,
+CPP Scoring-Lib,David Weber,senior,1000.0,846.67,1200.0,
+Reporting Dashboard,Eva König,mid,700.0,874.0,1100.0,

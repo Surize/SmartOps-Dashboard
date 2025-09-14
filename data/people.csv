@@ -1,0 +1,6 @@
+name,seniority,skills,cost_per_day,availability
+Anna Schmidt,senior,"[""python"",""ml"",""etl""]",950,100
+Ben Müller,mid,"python, flask, sql",750,100
+Carla Fischer,junior,"excel, reporting, sql",550,80
+David Weber,senior,"c++, performance, python",1000,60
+Eva König,mid,"project mgmt, communication, jira",700,100
